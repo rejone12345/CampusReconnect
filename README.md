@@ -97,3 +97,8 @@ The production files will be generated in the `dist` folder.
 - `npm run build` - create a production build
 - `npm run preview` - preview the production build locally
 - `npm run lint` - run ESLint checks
+
+## Contributors
+   - Md. Rejone Ahmed
+   - Hamonta Biswas
+   - Abhishek Chowdhury Dipta
