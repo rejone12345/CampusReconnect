@@ -17,7 +17,7 @@ const Login = () => {
   };
 
   return (
-    <div>
+    <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white/90 p-6 shadow-lg dark:border-gray-700 dark:bg-gray-900/90">
       <div className="text-center mb-6">
         <h1 className="text-2xl font-extrabold text-gray-900 dark:text-white">Welcome Back</h1>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Sign in to your CampusReConnect account</p>
@@ -77,7 +77,7 @@ const Login = () => {
           <strong>Demo:</strong> Use any @ruet.ac.bd email and any password to sign in. Use <code>admin@ruet.ac.bd</code> for admin access.
         </div>
 
-        <button type="submit" disabled={loading} className="btn-primary w-full justify-center py-2.5">
+        <button type="submit" disabled={loading} className="btn-primary w-full justify-center rounded-xl py-2.5 shadow-sm">
           {loading ? 'Signing in…' : 'Sign In'}
         </button>
       </form>
