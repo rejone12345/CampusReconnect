@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply dark:bg-gray-950 dark:text-gray-100;
+  }
+  ::selection { @apply bg-primary-200 text-primary-900; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-gray-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-gray-400 dark:bg-gray-600; }
+
+  /* ─── Accessibility: visible focus ring for keyboard navigation ─────────── */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-500 rounded;
+    outline-style: solid;
+  }
+  /* Override for elements that already handle their own focus styles */
+  .btn:focus-visible, .btn-icon:focus-visible, .input:focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-1 ring-offset-white dark:ring-offset-gray-900;
+  }
+
+  /* ─── Respect prefers-reduced-motion ────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ─── Minimum touch target size (WCAG 2.5.5) ────────────────────────────── */
+  button, [role="button"], a {
+    min-height: 36px;
+    min-width: 36px;
+  }
+  /* Exception: inline text links */
+  a:not([class]) { min-height: unset; min-width: unset; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 cursor-pointer select-none disabled:opacity-60 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-du-navy text-white hover:bg-primary-800 shadow-sm; }
+  .btn-secondary { @apply btn bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-gray-700; }
+  .btn-ghost { @apply btn text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-icon { @apply p-2 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors dark:text-gray-400 dark:hover:bg-gray-800; }
+  .card { @apply bg-white rounded-xl border border-gray-200 dark:bg-gray-900 dark:border-gray-800; }
+  .card-hover { @apply card hover:shadow-md transition-shadow duration-200 cursor-pointer; }
+  .input { @apply w-full px-3 py-2.5 text-sm rounded-lg border border-gray-300 bg-white placeholder:text-gray-400 outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 dark:bg-gray-900 dark:border-gray-700 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-primary-400 transition-all duration-150; }
+  .label { @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1; }
+  .badge { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium; }
+  .badge-blue { @apply badge bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-300; }
+  .badge-green { @apply badge bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300; }
+  .badge-red { @apply badge bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300; }
+  .badge-amber { @apply badge bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300; }
+  .badge-purple { @apply badge bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300; }
+  .badge-gray { @apply badge bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300; }
+  .avatar { @apply rounded-full object-cover ring-2 ring-white dark:ring-gray-900; }
+  .avatar-sm { @apply avatar w-8 h-8; }
+  .avatar-md { @apply avatar w-10 h-10; }
+  .avatar-lg { @apply avatar w-14 h-14; }
+  .avatar-xl { @apply avatar w-20 h-20; }
+  .skeleton { @apply animate-pulse bg-gray-200 dark:bg-gray-800 rounded; }
+  .sidebar-link { @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-all dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white; }
+  .sidebar-link-active { @apply sidebar-link bg-primary-50 text-primary-700 hover:bg-primary-100 dark:bg-primary-900/20 dark:text-primary-400; }
+  .tab-item { @apply px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 transition-all cursor-pointer dark:text-gray-400 dark:hover:text-gray-200; }
+  .tab-item-active { @apply tab-item text-primary-700 border-primary-700 dark:text-primary-400 dark:border-primary-400; }
+}
+
+@layer utilities {
+  .text-gradient { @apply bg-gradient-to-r from-du-navy to-du-blue bg-clip-text text-transparent; }
+  .glass { backdrop-filter: blur(12px); @apply bg-white/80 dark:bg-gray-900/80; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
